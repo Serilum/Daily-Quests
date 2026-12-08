@@ -1,0 +1,36 @@
+modLoader="javafml"
+loaderVersion="*"
+license="All Rights Reserved"
+issueTrackerURL="https://github.com/Serilum/.issue-tracker/labels/Mod:%20Daily%20Quests"
+logoFile="icon.png"
+
+[[mods]]
+modId="dailyquests"
+version="5.0"
+displayName="Daily Quests"
+displayURL="https://serilum.com/mod/daily-quests"
+authors="Serilum"
+description='''Complete randomly generated quests each day for experience and loot! Made for the 2024 CurseForge ModJam.
+'''
+credits='''Thank you very much to my Membership sponsors for supporting the development of this mod:  
+
+aternosorg, Cherriesaurus, Linda Jansen, MWS, Tyler Behl   
+
+If you would like to contribute too, check out https://serilum.com/donate Appreciate it! <3   
+'''
+
+[[dependencies.dailyquests]]
+    modId="collective"
+    type="required"
+    mandatory=true
+    versionRange="[8.88,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.dailyquests]]
+    modId="minecraft"
+    type="required"
+    mandatory=true
+    versionRange="[1.20.1]"
+    ordering="NONE"
+    side="BOTH"
