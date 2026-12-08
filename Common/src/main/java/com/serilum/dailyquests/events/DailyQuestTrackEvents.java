@@ -192,6 +192,10 @@ public class DailyQuestTrackEvents {
 			return;
 		}
 
+		if (count <= 0) {
+			return;
+		}
+
 		if (!CompleteQuests.hasQuestType(QuestWrapper.GAIN_LEVEL, player)) {
 			return;
 		}

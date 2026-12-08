@@ -35,6 +35,10 @@ public class DailyQuestsClientEvents {
 	}
 
 	public static void toggleQuestListCollapse() {
+		if (Minecraft.getInstance().screen != null) {
+			return;
+		}
+
 		if (!VariablesClient.questListCollapsed) {
 			cachedToggleY = cachedcalculatedY;
 		}
@@ -70,6 +74,7 @@ public class DailyQuestsClientEvents {
 		int width = scaled.getGuiScaledWidth();
 
 		int xPosition = width - 90 + ConfigHandler.questListHorizontalOffset;
+		int rightEdge = xPosition + 85;
 
 		int heightOffset = ConfigHandler.questListVerticalOffset + UtilClient.getExtraEffectHeightOffset();
 		int yPosition = 5 + heightOffset, initialY = 5 + heightOffset;
@@ -79,12 +84,12 @@ public class DailyQuestsClientEvents {
 				toggling = false;
 			}
 			else {
-				guiGraphics.fill(xPosition - 5, cachedInitialY - 5, width - 5, cachedToggleY + 5, ConstantsClient.questBackgroundRGB);
+				guiGraphics.fill(xPosition - 5, cachedInitialY - 5, rightEdge, cachedToggleY + 5, ConstantsClient.questBackgroundRGB);
 
-				guiGraphics.fill(xPosition - 5 - ConstantsClient.questBackgroundBorderThickness, cachedInitialY - 5 - ConstantsClient.questBackgroundBorderThickness, width - 5 + ConstantsClient.questBackgroundBorderThickness, cachedInitialY - 5, ConstantsClient.questBackgroundBorderRGB);
-				guiGraphics.fill(xPosition - 5 - ConstantsClient.questBackgroundBorderThickness, cachedToggleY + 5, width - 5 + ConstantsClient.questBackgroundBorderThickness, cachedToggleY + 5 + ConstantsClient.questBackgroundBorderThickness, ConstantsClient.questBackgroundBorderRGB);
+				guiGraphics.fill(xPosition - 5 - ConstantsClient.questBackgroundBorderThickness, cachedInitialY - 5 - ConstantsClient.questBackgroundBorderThickness, rightEdge + ConstantsClient.questBackgroundBorderThickness, cachedInitialY - 5, ConstantsClient.questBackgroundBorderRGB);
+				guiGraphics.fill(xPosition - 5 - ConstantsClient.questBackgroundBorderThickness, cachedToggleY + 5, rightEdge + ConstantsClient.questBackgroundBorderThickness, cachedToggleY + 5 + ConstantsClient.questBackgroundBorderThickness, ConstantsClient.questBackgroundBorderRGB);
 				guiGraphics.fill(xPosition - 5 - ConstantsClient.questBackgroundBorderThickness, cachedInitialY - 5, xPosition - 5, cachedToggleY + 5, ConstantsClient.questBackgroundBorderRGB);
-				guiGraphics.fill(width - 5, cachedInitialY - 5, width - 5 + ConstantsClient.questBackgroundBorderThickness, cachedToggleY + 5, ConstantsClient.questBackgroundBorderRGB);
+				guiGraphics.fill(rightEdge, cachedInitialY - 5, rightEdge + ConstantsClient.questBackgroundBorderThickness, cachedToggleY + 5, ConstantsClient.questBackgroundBorderRGB);
 
 				if (VariablesClient.questListCollapsed) {
 					cachedToggleY -= 3;
@@ -187,13 +192,13 @@ public class DailyQuestsClientEvents {
 		cachedInitialY = initialY;
 
 		if (!VariablesClient.questListCollapsed) {
-			guiGraphics.fill(xPosition - 5, initialY - 5, width - 5, yPosition + 5, ConstantsClient.questBackgroundRGB);
+			guiGraphics.fill(xPosition - 5, initialY - 5, rightEdge, yPosition + 5, ConstantsClient.questBackgroundRGB);
 		}
 
-		guiGraphics.fill(xPosition - 5 - ConstantsClient.questBackgroundBorderThickness, initialY - 5 - ConstantsClient.questBackgroundBorderThickness, width - 5 + ConstantsClient.questBackgroundBorderThickness, initialY - 5, ConstantsClient.questBackgroundBorderRGB);
-		guiGraphics.fill(xPosition - 5 - ConstantsClient.questBackgroundBorderThickness, yPosition + 5, width - 5 + ConstantsClient.questBackgroundBorderThickness, yPosition + 5 + ConstantsClient.questBackgroundBorderThickness, ConstantsClient.questBackgroundBorderRGB);
+		guiGraphics.fill(xPosition - 5 - ConstantsClient.questBackgroundBorderThickness, initialY - 5 - ConstantsClient.questBackgroundBorderThickness, rightEdge + ConstantsClient.questBackgroundBorderThickness, initialY - 5, ConstantsClient.questBackgroundBorderRGB);
+		guiGraphics.fill(xPosition - 5 - ConstantsClient.questBackgroundBorderThickness, yPosition + 5, rightEdge + ConstantsClient.questBackgroundBorderThickness, yPosition + 5 + ConstantsClient.questBackgroundBorderThickness, ConstantsClient.questBackgroundBorderRGB);
 		guiGraphics.fill(xPosition - 5 - ConstantsClient.questBackgroundBorderThickness, initialY - 5, xPosition - 5, yPosition + 5, ConstantsClient.questBackgroundBorderRGB);
-		guiGraphics.fill(width - 5, initialY - 5, width - 5 + ConstantsClient.questBackgroundBorderThickness, yPosition + 5, ConstantsClient.questBackgroundBorderRGB);
+		guiGraphics.fill(rightEdge, initialY - 5, rightEdge + ConstantsClient.questBackgroundBorderThickness, yPosition + 5, ConstantsClient.questBackgroundBorderRGB);
 
 		int questNum = 1;
 		for (QuestVarGUI questText : elementsToDraw) {
@@ -202,9 +207,9 @@ public class DailyQuestsClientEvents {
 
 				if (!VariablesClient.playerDataObject.isShowingIntroduction()) {
 					if (!questText.questProgressPair.getFirst().equals(questText.questProgressPair.getSecond())) {
-						guiGraphics.text(font, "x", width - 15, questText.yPosition - 1, ConstantsClient.questProgressBarRedRGB, ConfigHandler.questListDrawTextShadow);
+						guiGraphics.text(font, "x", rightEdge - 10, questText.yPosition - 1, ConstantsClient.questProgressBarRedRGB, ConfigHandler.questListDrawTextShadow);
 					} else {
-						guiGraphics.text(font, "✔", width - 15, questText.yPosition - 1, ConstantsClient.questTitleRGB, ConfigHandler.questListDrawTextShadow);
+						guiGraphics.text(font, "✔", rightEdge - 10, questText.yPosition - 1, ConstantsClient.questTitleRGB, ConfigHandler.questListDrawTextShadow);
 					}
 
 					if (pauseScreen != null) {
