@@ -54,7 +54,12 @@ public class Util {
 
 
 		for (RecipeHolder<CraftingRecipe> craftingRecipeHolder : recipeManager.getAllRecipesFor(RecipeType.CRAFTING)) {
-			ResourceLocation identifier = itemRegistry.getKey(craftingRecipeHolder.value().getResultItem(level.registryAccess()).getItem());
+			ItemStack resultStack = craftingRecipeHolder.value().getResultItem(level.registryAccess());
+			if (resultStack.isEmpty()) {
+				continue;
+			}
+
+			ResourceLocation identifier = itemRegistry.getKey(resultStack.getItem());
 			if (!Variables.craftableItems.contains(identifier)) {
 				Variables.craftableItems.add(identifier);
 			}

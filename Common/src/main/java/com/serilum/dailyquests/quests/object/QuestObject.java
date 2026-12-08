@@ -134,6 +134,9 @@ public class QuestObject {
 		if (this.currentProgress > this.goalProgress) {
 			this.currentProgress = this.goalProgress;
 		}
+		else if (this.currentProgress < 0) {
+			this.currentProgress = 0;
+		}
 
 		return this.currentProgress == this.goalProgress;
 	}
