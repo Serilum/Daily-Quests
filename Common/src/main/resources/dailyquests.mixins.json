@@ -10,7 +10,7 @@
 	"CreeperMixin",
 	"EnchantmentMenuMixin",
 	"FishingHookMixin",
-	"FurnaceMixin",
+	"FurnaceResultSlotMixin",
 	"GhastMixin",
 	"LivingEntityMixin",
 	"MinecraftServerMixin",

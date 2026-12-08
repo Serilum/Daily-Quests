@@ -64,8 +64,9 @@ public class Util {
 		for (RecipeHolder<?> recipeHolder : recipeManager.getRecipes()) {
 			try {
 				if (recipeHolder.value() instanceof CraftingRecipe craftingRecipe) {
-					Identifier identifier = itemRegistry.getKey(craftingRecipe.assemble(craftingInput).getItem());
-					if (identifier != null) {
+					ItemStack craftedStack = craftingRecipe.assemble(craftingInput);
+					Identifier identifier = itemRegistry.getKey(craftedStack.getItem());
+					if (identifier != null && !craftedStack.isEmpty()) {
 						if (!Variables.craftableItems.contains(identifier)) {
 							Variables.craftableItems.add(identifier);
 						}

@@ -56,7 +56,7 @@ public class ConfigHandler extends DuskConfig {
 
 	public static void initConfig() {
 		configMetaData.put("newQuestGenerateTimeInTicks", Arrays.asList(
-			"At what time new quests should generate. Default is day, at 1000 ticks."
+			"At what time new quests should generate. Default is sunrise, at 20 ticks."
 		));
 		configMetaData.put("defaultTotalQuestCount", Arrays.asList(
 			"How many daily quests should be generated for a player."
