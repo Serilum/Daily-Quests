@@ -1,6 +1,6 @@
 package com.serilum.dailyquests.mixin;
 
-import com.natamus.collective.functions.TaskFunctions;
+import com.serilum.collective.functions.TaskFunctions;
 import com.serilum.dailyquests.events.DailyQuestTrackEvents;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.TamableAnimal;

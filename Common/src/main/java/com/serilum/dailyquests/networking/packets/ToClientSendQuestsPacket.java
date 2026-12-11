@@ -1,8 +1,8 @@
 package com.serilum.dailyquests.networking.packets;
 
 import com.mojang.datafixers.util.Pair;
-import com.natamus.collective.implementations.networking.data.PacketContext;
-import com.natamus.collective.implementations.networking.data.Side;
+import com.serilum.collective.implementations.networking.data.PacketContext;
+import com.serilum.collective.implementations.networking.data.Side;
 import com.serilum.dailyquests.data.VariablesClient;
 import com.serilum.dailyquests.quests.object.PlayerDataObject;
 import com.serilum.dailyquests.util.Reference;
@@ -93,7 +93,7 @@ public class ToClientSendQuestsPacket {
 				VariablesClient.waitingForNewQuest = false;
 
 				for (Button button : VariablesClient.reRollButtons.values()) {
-					button.visible = false;
+					button.setVisible(false);
 				}
 
 				VariablesClient.reRollButtons = new LinkedHashMap<>();

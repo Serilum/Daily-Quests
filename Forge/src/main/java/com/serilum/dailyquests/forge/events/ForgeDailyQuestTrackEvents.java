@@ -1,6 +1,6 @@
 package com.serilum.dailyquests.forge.events;
 
-import com.natamus.collective.functions.WorldFunctions;
+import com.serilum.collective.functions.WorldFunctions;
 import com.serilum.dailyquests.events.DailyQuestTrackEvents;
 import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.LivingEntity;

@@ -1,6 +1,6 @@
 package com.serilum.dailyquests.mixin;
 
-import com.natamus.collective.services.Services;
+import com.serilum.collective.services.Services;
 import com.serilum.dailyquests.config.ConfigHandler;
 import com.serilum.dailyquests.data.VariablesClient;
 import com.serilum.dailyquests.util.UtilClient;
@@ -11,6 +11,7 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
 
 import java.util.UUID;
 

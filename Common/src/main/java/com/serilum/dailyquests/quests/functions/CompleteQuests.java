@@ -1,6 +1,6 @@
 package com.serilum.dailyquests.quests.functions;
 
-import com.natamus.collective.functions.*;
+import com.serilum.collective.functions.*;
 import com.serilum.dailyquests.config.ConfigHandler;
 import com.serilum.dailyquests.data.Constants;
 import com.serilum.dailyquests.data.Variables;

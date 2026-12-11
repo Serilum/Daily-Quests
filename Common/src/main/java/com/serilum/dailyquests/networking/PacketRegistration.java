@@ -1,6 +1,6 @@
 package com.serilum.dailyquests.networking;
 
-import com.natamus.collective.implementations.networking.api.Network;
+import com.serilum.collective.implementations.networking.api.Network;
 import com.serilum.dailyquests.networking.packets.ToClientSendQuestsPacket;
 import com.serilum.dailyquests.networking.packets.ToServerAttemptReRollQuest;
 

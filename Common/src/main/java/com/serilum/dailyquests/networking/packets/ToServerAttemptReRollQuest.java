@@ -1,7 +1,7 @@
 package com.serilum.dailyquests.networking.packets;
 
-import com.natamus.collective.implementations.networking.data.PacketContext;
-import com.natamus.collective.implementations.networking.data.Side;
+import com.serilum.collective.implementations.networking.data.PacketContext;
+import com.serilum.collective.implementations.networking.data.Side;
 import com.serilum.dailyquests.config.ConfigHandler;
 import com.serilum.dailyquests.data.Variables;
 import com.serilum.dailyquests.quests.functions.GenerateQuests;

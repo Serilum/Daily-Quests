@@ -1,6 +1,6 @@
 package com.serilum.dailyquests;
 
-import com.natamus.collective.check.ShouldLoadCheck;
+import com.serilum.collective.check.ShouldLoadCheck;
 import com.serilum.dailyquests.data.ConstantsClient;
 import com.serilum.dailyquests.events.DailyQuestsClientEvents;
 import com.serilum.dailyquests.util.Reference;

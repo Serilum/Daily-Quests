@@ -1,6 +1,6 @@
 package com.serilum.dailyquests.neoforge.events;
 
-import com.natamus.collective.functions.WorldFunctions;
+import com.serilum.collective.functions.WorldFunctions;
 import com.serilum.dailyquests.cmds.CommandDailyQuests;
 import com.serilum.dailyquests.events.DailyQuestServerEvents;
 import net.minecraft.world.level.Level;

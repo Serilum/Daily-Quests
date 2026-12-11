@@ -25,8 +25,8 @@ public abstract class PauseScreenMixin extends Screen {
 		UtilClient.resetReRollButtons();
 	}
 
-	@Inject(method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V", at = @At(value = "TAIL"))
-	public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks, CallbackInfo ci) {
+	@Inject(method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V", at = @At(value = "TAIL"))
+	public void extractRenderState(GuiGraphicsExtractor guiGraphics, CallbackInfo ci) {
 		if (VariablesClient.questListCollapsed) {
 			return;
 		}
@@ -35,9 +35,9 @@ public abstract class PauseScreenMixin extends Screen {
 
 		if (!VariablesClient.reRollButtons.isEmpty()) {
 			for (Button reRollButton : VariablesClient.reRollButtons.values()) {
-				if (reRollButton.isHoveredOrFocused()) {
+				if (reRollButton.isHighlighted()) {
 					Component tooltip = Component.literal(VariablesClient.playerDataObject.getReRollsLeft() + " remaining");
-					guiGraphics.setTooltipForNextFrame(Minecraft.getInstance().font, tooltip, mouseX, mouseY);
+					guiGraphics.setTooltipForNextFrame(Minecraft.getInstance().font, tooltip, guiGraphics.mouseX(), guiGraphics.mouseY());
 				}
 			}
 		}

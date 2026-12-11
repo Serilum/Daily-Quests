@@ -4,7 +4,7 @@ import com.mojang.blaze3d.platform.Window;
 import net.minecraft.client.Minecraft;
 import org.joml.Matrix3x2fStack;
 import com.mojang.datafixers.util.Pair;
-import com.natamus.collective.functions.GUIFunctions;
+import com.serilum.collective.functions.GUIFunctions;
 import com.serilum.dailyquests.config.ConfigHandler;
 import com.serilum.dailyquests.data.ConstantsClient;
 import com.serilum.dailyquests.data.QuestVarGUI;

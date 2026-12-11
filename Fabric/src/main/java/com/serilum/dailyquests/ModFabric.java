@@ -1,10 +1,10 @@
 package com.serilum.dailyquests;
 
-import com.natamus.collective.check.RegisterMod;
-import com.natamus.collective.check.ShouldLoadCheck;
-import com.natamus.collective.fabric.callbacks.CollectiveAnimalEvents;
-import com.natamus.collective.fabric.callbacks.CollectiveItemEvents;
-import com.natamus.collective.fabric.callbacks.CollectivePlayerEvents;
+import com.serilum.collective.check.RegisterMod;
+import com.serilum.collective.check.ShouldLoadCheck;
+import com.serilum.collective.fabric.callbacks.CollectiveAnimalEvents;
+import com.serilum.collective.fabric.callbacks.CollectiveItemEvents;
+import com.serilum.collective.fabric.callbacks.CollectivePlayerEvents;
 import com.serilum.dailyquests.cmds.CommandDailyQuests;
 import com.serilum.dailyquests.events.DailyQuestServerEvents;
 import com.serilum.dailyquests.events.DailyQuestTrackEvents;

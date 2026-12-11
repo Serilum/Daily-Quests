@@ -1,6 +1,6 @@
 package com.serilum.dailyquests.events;
 
-import com.natamus.collective.functions.WorldFunctions;
+import com.serilum.collective.functions.WorldFunctions;
 import com.serilum.dailyquests.config.ConfigHandler;
 import com.serilum.dailyquests.data.Variables;
 import com.serilum.dailyquests.quests.functions.GenerateQuests;

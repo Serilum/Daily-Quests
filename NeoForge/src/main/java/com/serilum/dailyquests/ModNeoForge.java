@@ -1,7 +1,7 @@
 package com.serilum.dailyquests;
 
-import com.natamus.collective.check.RegisterMod;
-import com.natamus.collective.check.ShouldLoadCheck;
+import com.serilum.collective.check.RegisterMod;
+import com.serilum.collective.check.ShouldLoadCheck;
 import com.serilum.dailyquests.neoforge.config.IntegrateNeoForgeConfig;
 import com.serilum.dailyquests.neoforge.events.NeoForgeDailyQuestClientEvents;
 import com.serilum.dailyquests.neoforge.events.NeoForgeDailyQuestServerEvents;

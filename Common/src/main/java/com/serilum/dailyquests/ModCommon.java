@@ -1,7 +1,7 @@
 package com.serilum.dailyquests;
 
-import com.natamus.collective.globalcallbacks.CollectiveGuiCallback;
-import com.natamus.collective.services.Services;
+import com.serilum.collective.globalcallbacks.CollectiveGuiCallback;
+import com.serilum.collective.services.Services;
 import com.serilum.dailyquests.config.ConfigHandler;
 import com.serilum.dailyquests.data.ConstantsClient;
 import com.serilum.dailyquests.events.DailyQuestsClientEvents;

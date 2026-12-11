@@ -11,6 +11,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+
 @Mixin(value = EnchantmentMenu.class, priority = 1001)
 public class EnchantmentMenuMixin {
 	@Shadow private @Final Container enchantSlots;

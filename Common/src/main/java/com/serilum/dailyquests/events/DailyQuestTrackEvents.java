@@ -1,6 +1,6 @@
 package com.serilum.dailyquests.events;
 
-import com.natamus.collective.functions.TaskFunctions;
+import com.serilum.collective.functions.TaskFunctions;
 import com.serilum.dailyquests.data.Variables;
 import com.serilum.dailyquests.quests.functions.CompleteQuests;
 import com.serilum.dailyquests.quests.types.*;

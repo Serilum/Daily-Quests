@@ -1,8 +1,8 @@
 package com.serilum.dailyquests.util;
 
 import com.mojang.datafixers.util.Pair;
-import com.natamus.collective.functions.ScreenFunctions;
-import com.natamus.collective.implementations.networking.api.Dispatcher;
+import com.serilum.collective.functions.ScreenFunctions;
+import com.serilum.collective.implementations.networking.api.Dispatcher;
 import com.serilum.dailyquests.config.ConfigHandler;
 import com.serilum.dailyquests.data.ConstantsClient;
 import com.serilum.dailyquests.data.VariablesClient;
@@ -157,7 +157,7 @@ public class UtilClient {
 	}
 
 	public static void resetReRollButtons() {
-		VariablesClient.reRollButtons.values().forEach(button -> button.visible = false);
+		VariablesClient.reRollButtons.values().forEach(button -> button.setVisible(false));
 
 		VariablesClient.reRollButtons = new LinkedHashMap<>();
 		VariablesClient.addedRerollButtons = false;

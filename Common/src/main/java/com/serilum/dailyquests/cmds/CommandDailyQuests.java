@@ -2,9 +2,9 @@ package com.serilum.dailyquests.cmds;
 import com.serilum.dailyquests.util.Reference;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
-import com.mojang.brigadier.arguments.StringArgumentType;
-import com.natamus.collective.functions.MessageFunctions;
+import net.minecraft.commands.arguments.IntegerArgument;
+import net.minecraft.commands.arguments.StringArgument;
+import com.serilum.collective.functions.MessageFunctions;
 import com.serilum.dailyquests.config.ConfigHandler;
 import com.serilum.dailyquests.data.Constants;
 import com.serilum.dailyquests.data.Variables;
@@ -103,7 +103,7 @@ public class CommandDailyQuests {
 				.then(Commands.literal("debug")
 				.then(Commands.argument("target", EntityArgument.player())
 				.then(Commands.literal("generate")
-				.then(Commands.argument("count", IntegerArgumentType.integer(1, 5))
+				.then(Commands.argument("count", IntegerArgument.integer(1, 5))
 				.executes((command) -> {
 					CommandSourceStack source = command.getSource();
 					if (!source.permissions().hasPermission(Permissions.COMMANDS_ADMIN)) {
@@ -112,7 +112,7 @@ public class CommandDailyQuests {
 					}
 
 					ServerPlayer targetPlayer = EntityArgument.getPlayer(command, "target");
-					int count = IntegerArgumentType.getInteger(command, "count");
+					int count = IntegerArgument.getInteger(command, "count");
 
 					GenerateQuests.replaceAllPlayerQuests(targetPlayer.level(), targetPlayer, count);
 
@@ -123,7 +123,7 @@ public class CommandDailyQuests {
 				.then(Commands.literal("debug")
 				.then(Commands.argument("target", EntityArgument.player())
 				.then(Commands.literal("complete")
-				.then(Commands.argument("number", IntegerArgumentType.integer(1, 5))
+				.then(Commands.argument("number", IntegerArgument.integer(1, 5))
 				.executes((command) -> {
 					CommandSourceStack source = command.getSource();
 					if (!source.permissions().hasPermission(Permissions.COMMANDS_ADMIN)) {
@@ -139,7 +139,7 @@ public class CommandDailyQuests {
 						return 0;
 					}
 
-					int number = IntegerArgumentType.getInteger(command, "number");
+					int number = IntegerArgument.getInteger(command, "number");
 
 					LinkedHashMap<AbstractQuest, QuestObject> quests = Variables.playerQuestDataMap.get(playerUUID);
 					if (number-1 >= quests.size()) {
@@ -188,7 +188,7 @@ public class CommandDailyQuests {
 				.then(Commands.literal("debug")
 				.then(Commands.argument("target", EntityArgument.player())
 				.then(Commands.literal("questscompleted")
-				.then(Commands.argument("amount", IntegerArgumentType.integer(0, 1000))
+				.then(Commands.argument("amount", IntegerArgument.integer(0, 1000))
 				.executes((command) -> {
 					CommandSourceStack source = command.getSource();
 					if (!source.permissions().hasPermission(Permissions.COMMANDS_ADMIN)) {
@@ -197,7 +197,7 @@ public class CommandDailyQuests {
 					}
 
 					ServerPlayer targetPlayer = EntityArgument.getPlayer(command, "target");
-					int amount = IntegerArgumentType.getInteger(command, "amount");
+					int amount = IntegerArgument.getInteger(command, "amount");
 
 					UUID playerUUID = targetPlayer.getUUID();
 					if (!Variables.playerDataMap.containsKey(playerUUID)) {
@@ -216,9 +216,9 @@ public class CommandDailyQuests {
 				.then(Commands.literal("debug")
 				.then(Commands.argument("target", EntityArgument.player())
 				.then(Commands.literal("setquest")
-				.then(Commands.argument("number", IntegerArgumentType.integer(1, 5))
-				.then(Commands.argument("type", StringArgumentType.string())
-				.then(Commands.argument("identifier", StringArgumentType.string())
+				.then(Commands.argument("number", IntegerArgument.integer(1, 5))
+				.then(Commands.argument("type", StringArgument.string())
+				.then(Commands.argument("identifier", StringArgument.string())
 				.executes((command) -> {
 					CommandSourceStack source = command.getSource();
 					if (!source.permissions().hasPermission(Permissions.COMMANDS_ADMIN)) {
@@ -229,9 +229,9 @@ public class CommandDailyQuests {
 					ServerPlayer targetPlayer = EntityArgument.getPlayer(command, "target");
 					ServerLevel serverLevel = targetPlayer.level();
 
-					int questNumber = IntegerArgumentType.getInteger(command, "number");
-					String questTypeString = StringArgumentType.getString(command, "type");
-					String questIdentifierString = StringArgumentType.getString(command, "identifier").replace("-", ":");
+					int questNumber = IntegerArgument.getInteger(command, "number");
+					String questTypeString = StringArgument.getString(command, "type");
+					String questIdentifierString = StringArgument.getString(command, "identifier").replace("-", ":");
 
 					AbstractQuest questType = QuestWrapper.getQuestTypeFromName(questTypeString);
 					if (questType == null) {

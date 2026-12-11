@@ -1,7 +1,7 @@
 package com.serilum.dailyquests.util;
 
 import com.mojang.datafixers.util.Pair;
-import com.natamus.collective.implementations.networking.api.Dispatcher;
+import com.serilum.collective.implementations.networking.api.Dispatcher;
 import com.serilum.dailyquests.data.Constants;
 import com.serilum.dailyquests.data.Variables;
 import com.serilum.dailyquests.networking.packets.ToClientSendQuestsPacket;

@@ -11,11 +11,13 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+import java.util.Optional;
+
 @Mixin(value = LivingEntity.class, priority = 1001)
 public class LivingEntityMixin {
-	@Inject(method = "applyItemBlocking(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;F)F", at = @At(value = "RETURN"))
-	public void applyItemBlocking(ServerLevel serverLevel, DamageSource damageSource, float damage, CallbackInfoReturnable<Float> cir) {
-		if (cir.getReturnValue() <= 0.0F) {
+	@Inject(method = "applyItemBlocking(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;F)Ljava/util/Optional;", at = @At(value = "RETURN"))
+	public void applyItemBlocking(ServerLevel serverLevel, DamageSource damageSource, float damage, CallbackInfoReturnable<Optional<Float>> cir) {
+		if (cir.getReturnValue().isEmpty() || cir.getReturnValue().get() <= 0.0F) {
 			return;
 		}
 

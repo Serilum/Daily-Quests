@@ -1,6 +1,6 @@
 package com.serilum.dailyquests.quests.types;
 
-import com.natamus.collective.functions.StringFunctions;
+import com.serilum.collective.functions.StringFunctions;
 import com.serilum.dailyquests.config.ConfigHandler;
 import com.serilum.dailyquests.data.Constants;
 import com.serilum.dailyquests.quests.object.QuestObject;
