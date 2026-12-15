@@ -6,7 +6,7 @@ iconFile="icon.png"
 
 [[mods]]
 modId="dailyquests"
-version="5.0"
+version="5.1"
 displayName="Daily Quests"
 displayURL="https://serilum.com/mod/daily-quests"
 authors="Serilum"
@@ -22,7 +22,7 @@ If you would like to contribute too, check out https://serilum.com/donate Apprec
 [[dependencies.dailyquests]]
     modId="collective"
     type="required"
-    versionRange="[8.88,)"
+    versionRange="[8.99,)"
     ordering="NONE"
     side="BOTH"
 
