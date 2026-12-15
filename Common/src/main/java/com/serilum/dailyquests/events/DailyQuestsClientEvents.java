@@ -4,6 +4,7 @@ import com.mojang.blaze3d.platform.Window;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.datafixers.util.Pair;
 import com.natamus.collective.functions.GUIFunctions;
+import com.natamus.collective.functions.KeyMappingFunctions;
 import com.serilum.dailyquests.config.ConfigHandler;
 import com.serilum.dailyquests.data.ConstantsClient;
 import com.serilum.dailyquests.data.QuestVarGUI;
@@ -29,6 +30,14 @@ public class DailyQuestsClientEvents {
 	public static void onClientTick() {
 		if (ConstantsClient.mc.player == null) {
 			UtilClient.resetQuestDataClient();
+		}
+
+		if (ConstantsClient.toggleQuestListKey == null) {
+			return;
+		}
+
+		if (KeyMappingFunctions.consumePress(ConstantsClient.toggleQuestListKey)) {
+			toggleQuestListCollapse();
 		}
 	}
 
