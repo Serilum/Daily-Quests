@@ -5,6 +5,7 @@ import net.minecraft.client.Minecraft;
 import org.joml.Matrix3x2fStack;
 import com.mojang.datafixers.util.Pair;
 import com.serilum.collective.functions.GUIFunctions;
+import com.serilum.collective.functions.KeyMappingFunctions;
 import com.serilum.dailyquests.config.ConfigHandler;
 import com.serilum.dailyquests.data.ConstantsClient;
 import com.serilum.dailyquests.data.QuestVarGUI;
@@ -31,6 +32,14 @@ public class DailyQuestsClientEvents {
 	public static void onClientTick() {
 		if (Minecraft.getInstance().player == null) {
 			UtilClient.resetQuestDataClient();
+		}
+
+		if (ConstantsClient.toggleQuestListKey == null) {
+			return;
+		}
+
+		if (KeyMappingFunctions.consumePress(ConstantsClient.toggleQuestListKey)) {
+			toggleQuestListCollapse();
 		}
 	}
 
